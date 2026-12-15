@@ -242,11 +242,30 @@ function ClaudeSetup({ launch }: { launch: NonNullable<DesktopSettings["claudeLa
   const env = Object.entries(launch.env).map(([k, v]) => `-e ${k}=${quote(v)}`);
   const code = ["claude mcp add a-window --scope user", ...env, "--", ...[launch.command, ...launch.args].map(quote)].join(" ");
   const config = JSON.stringify({ mcpServers: { "a-window": launch } }, null, 2);
+  const [problem, setProblem] = useState("");
+  const app = desktop?.platform === "win32" || desktop?.platform === "darwin";
   return (
     <div className="claude-setup">
       <p className="hint">Set it up once, in whichever Claude you use:</p>
+      {app && (
+        <div className="copy-box">
+          <span className="copy-label">Claude desktop app: one click</span>
+          <div className="setting-actions">
+            <button type="button" className="tool" onClick={() => void desktop?.claudeExtension("open").then(setProblem)}>
+              Add to Claude desktop
+            </button>
+            <button type="button" className="tool" onClick={() => void desktop?.claudeExtension("show").then(setProblem)}>
+              Show the file
+            </button>
+          </div>
+          <p className="hint">{problem || "Claude opens and asks you to confirm. If nothing happens, open Claude, then Settings → Extensions → Advanced settings → Install Extension, and choose the file."}</p>
+        </div>
+      )}
       <CopyBox label="Claude Code: run this in a terminal" text={code} />
-      <CopyBox label="Claude desktop app: Settings → Developer → Edit Config, add this to claude_desktop_config.json, then restart Claude" text={config} />
+      <details>
+        <summary className="hint">Claude desktop app, by hand: edit claude_desktop_config.json instead</summary>
+        <CopyBox label="Settings → Developer → Edit Config. Add this, then restart Claude" text={config} />
+      </details>
       <p className="hint">Then ask Claude something like “What’s on today?” or “Add a 30 minute walk at 5pm”.</p>
     </div>
   );

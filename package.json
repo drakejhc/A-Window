@@ -12,8 +12,9 @@
     "test": "vitest run",
     "artifact": "vite build && node scripts/artifact.mjs",
     "desktop": "vite build && electron .",
-    "dist": "vite build && electron-builder",
-    "release": "vite build && electron-builder --publish always"
+    "dist": "vite build && node scripts/pack-extension.mjs && electron-builder",
+    "release": "vite build && node scripts/pack-extension.mjs && electron-builder --publish always",
+    "extension": "node scripts/pack-extension.mjs"
   },
   "dependencies": {
     "electron-updater": "^6.8.9",
@@ -22,6 +23,7 @@
     "three": "0.186.1"
   },
   "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "6.10.0",
     "@testing-library/react": "16.3.3",
@@ -96,7 +98,13 @@
     "publish": {
       "provider": "github",
       "releaseType": "release"
-    }
+    },
+    "extraResources": [
+      {
+        "from": "build/A-Window-for-Claude.mcpb",
+        "to": "A-Window-for-Claude.mcpb"
+      }
+    ]
   },
   "trustedDependencies": [
     "electron"

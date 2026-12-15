@@ -43,6 +43,9 @@ export type DesktopBridge = {
   /** Saves today's copy of the plan in the app's backups folder. */
   backup(json: string): void;
   openBackups(): void;
+  /** Opens the one-click extension in the Claude desktop app ("open"), or shows its file ("show"). Resolves to an
+   *  error message, or "" when it worked. */
+  claudeExtension(action: "open" | "show"): Promise<string>;
   onPlannerRequest(cb: (request: PlannerRequest) => void): () => void;
   plannerReply(reply: PlannerReply): void;
 };

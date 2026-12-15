@@ -6,3 +6,5 @@ artifact
 .DS_Store
 shots
 shots-*
+build/extension
+build/*.mcpb

@@ -82,6 +82,9 @@ npm test
   desktop app, once. Then your own Claude can read and change your plan while A Window is open ("what's on today?",
   "move my study blocks to tomorrow afternoon"), and each change shows in the app at once with Undo. It's off until you
   turn it on, only reachable from your own computer, and needs no API key; nothing goes anywhere but your Claude.
+  The Claude desktop app takes it as a one-click extension (`npm run extension` builds `build/A-Window-for-Claude.mcpb`,
+  and the installers carry it; Settings has the button). A chat on claude.ai or your phone can't reach it, because
+  those connect from Anthropic's cloud and the plan lives only on your computer.
   How it works: `electron/mcp.cjs` is an MCP server Claude launches (the app's executable run as plain Node); it calls
   a token-protected bridge on 127.0.0.1 in the running app (`electron/bridge.cjs`), which hands each call to the page,
   where `src/planner/actions.ts` applies it. See `docs/claude-connector.md`.

@@ -214,6 +214,7 @@ Baseline so far:
     fades in at sunset, dimming and live rain and snow over it.
   - use with Claude: the user's own Claude reads and changes the plan through a local MCP server and bridge, with
     Undo in the app (`docs/claude-connector.md`);
+  - one-click Claude desktop extension for Use with Claude (`npm run extension`, button in Settings);
   - adding tasks made obvious: a Task button, an add field in every list and the tray, pasted lists, and a
     Task/Event switch in the editor.
 - **In progress:** none.

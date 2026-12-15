@@ -46,8 +46,9 @@ Not sure which Mac you have? Apple menu → **About This Mac**. "Chip: Apple M�
 - **Use with Claude.** Let your own Claude (Claude Code or the Claude desktop app) see and change your plan. Turn on
   Settings → *Use with Claude*, then copy the line it shows:
   - **Claude Code:** paste the `claude mcp add …` line into a terminal and press Enter.
-  - **Claude desktop app:** Settings → Developer → Edit Config, paste the snippet into `claude_desktop_config.json`
-    (merge it into `mcpServers` if you already have one), save, and restart Claude.
+  - **Claude desktop app:** click **Add to Claude desktop**. Claude opens and asks you to confirm the extension. (If
+    nothing happens, open Claude, then Settings → Extensions → Advanced settings → Install Extension, and choose the
+    file that **Show the file** points to.) Mac and Windows only.
 
   Then ask Claude something like "What's on today?" or "Add a 30 minute walk at 5pm". A Window has to be open (it can
   be hidden in the tray). Every change Claude makes shows in the app with Undo. If you move or reinstall the app, copy

@@ -87,3 +87,11 @@ Claude Code / Claude desktop ──stdio──▶ electron/mcp.cjs (MCP server, 
 - `src/test/claude-bridge.test.ts` runs the MCP server as its own process against a real bridge and the real
   actions. It was also checked against the running Electron app: tool calls change the plan live, with the
   "Claude added … · Undo" toast.
+- **Claude desktop app, one click.** `scripts/pack-extension.mjs` packs `electron/mcp.cjs` as an MCP Bundle
+  (`build/A-Window-for-Claude.mcpb`, tools listed from the code); `npm run dist` and `npm run release` build it first and
+  ship it with the installer (`extraResources`). Settings → Use with Claude → *Add to Claude desktop* opens it with the
+  OS, and Claude asks the user to confirm. It runs under Claude's own Node, finds `mcp.json` in the app's usual
+  data folder, and talks to the same local bridge.
+- **Not built, on purpose: claude.ai and phone chats.** Custom connectors there are called from Anthropic's cloud, so
+  they need a public HTTPS address. That would mean exposing the planner through a tunnel (on only while the PC and
+  app are on) or storing the plan on a server, which the local-first rule forbids. Ask before doing either.

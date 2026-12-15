@@ -279,6 +279,15 @@ ipcMain.on("music-watch", (e, on) => {
   updateMusicWatch();
 });
 ipcMain.on("show-window", () => showMain());
+// The one-click extension for the Claude desktop app (scripts/pack-extension.mjs). Opening it hands it to Claude,
+// which asks the user to confirm the install.
+const claudeExtension = () => (app.isPackaged ? path.join(process.resourcesPath, "A-Window-for-Claude.mcpb") : path.join(__dirname, "../build/A-Window-for-Claude.mcpb"));
+ipcMain.handle("claude-extension", async (_e, action) => {
+  const file = claudeExtension();
+  if (!fs.existsSync(file)) return "The Claude extension file is missing. Reinstall A Window, or run npm run extension.";
+  if (action === "show") return shell.showItemInFolder(file), "";
+  return shell.openPath(file);
+});
 ipcMain.on("planner-reply", (e, reply) => {
   if (main && e.sender === main.webContents) bridge.reply(reply);
 });
